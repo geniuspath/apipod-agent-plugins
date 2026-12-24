@@ -2,8 +2,8 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apipod",
   "displayName": "APIPod",
-  "version": "0.2.4",
-  "description": "Generate and edit images and video with Nano Banana, Seedream, GPT Image, Seedance and Kling through one APIPod account.",
+  "version": "0.3.0",
+  "description": "Generate and edit images, video and audio with Nano Banana, Seedream, GPT Image, Seedance, Kling and Seed Audio 1.5 through one APIPod account.",
   "author": {
     "name": "GeniusPath",
     "email": "support@apipod.ai"
@@ -17,6 +17,7 @@
     "ai-video-generator",
     "image-generation",
     "video-generation",
+    "audio-generation",
     "mcp"
   ],
   "category": "productivity",
@@ -24,6 +25,7 @@
     "creative-media",
     "images",
     "video",
+    "audio",
     "mcp"
   ],
   "icon": "./assets/logo.png",

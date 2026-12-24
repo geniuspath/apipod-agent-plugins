@@ -1,6 +1,6 @@
 ---
 name: apipod-setup
-description: "Guided first run for APIPod: confirm the server is connected, show what the seven tools can do, and make one image and one short clip so the user sees the whole loop. Use when the user has just installed or connected the plugin, runs setup, or asks how to get started. For a specific image or video request, use the matching skill instead."
+description: "Guided first run for APIPod: confirm the server is connected, show what the eight tools can do, and make one image and one short clip so the user sees the whole loop. Use when the user has just installed or connected the plugin, runs setup, or asks how to get started. For a specific image, video or audio request, use the matching skill instead."
 ---
 
 # Set up APIPod

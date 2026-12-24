@@ -115,6 +115,7 @@ function buildManifest() {
     name: overlay.name ?? base.name,
     version: overlay.version ?? base.version,
     keywords: overlay.keywords ?? base.keywords,
+    mcpServers: "./mcp.json",
     extensions: { ...base.extensions, "com.openai": structuredClone(openaiExt) },
   };
 
@@ -249,6 +250,19 @@ function checkMcp() {
   const auth = server.extensions?.["com.openai"]?.auth;
   if (!auth) return fail(`mcpServers.${name} needs extensions.com.openai.auth`);
   if (!["none", "oauth", "mixed"].includes(auth.type)) fail(`auth.type ${auth.type} is not accepted by the portal connection form`);
+  if (auth.type === "oauth" || auth.type === "mixed") {
+    if (!["provided", "dcr", "cimd"].includes(auth.client?.mode)) fail("OAuth auth.client.mode is required");
+    const required = ["authorizationUrl", "tokenUrl"];
+    if (auth.client?.mode === "dcr") required.push("registrationUrl");
+    for (const field of required) {
+      try {
+        const url = new URL(auth[field]);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+      } catch {
+        fail(`auth.${field} must be an explicit HTTPS URL`);
+      }
+    }
+  }
   if (auth.client?.mode === "provided" && !auth.client.clientId) fail("auth.client.clientId is required for mode provided");
   if (["dcr", "cimd"].includes(auth.client?.mode) && auth.client.clientId) fail("auth.client.clientId must be omitted for dcr/cimd");
   if ("clientSecret" in (auth.client ?? {}) || "clientSecret" in auth) fail("never put clientSecret in mcp.json");
@@ -346,7 +360,7 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✔ package passes portal checks");
+console.log("✔ package passes local preflight (not OpenAI portal validation)");
 
 if (!CHECK_ONLY) {
   mkdirSync(DIST, { recursive: true });

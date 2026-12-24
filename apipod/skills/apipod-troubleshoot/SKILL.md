@@ -31,7 +31,7 @@ Distinguish two cases:
 
 ## Symptom: a job stays `processing`
 
-`check_job` returns `pending`, `processing`, `completed` or `failed`. Keep polling (10 s for video, 3–5 s for images). A job that never leaves `processing` eventually times out server-side and is refunded; if the user is waiting, say what the timeout is and that the charge comes back. Do not start a second generation to "unstick" it — that is a second paid attempt.
+`check_job` returns `pending`, `processing`, `completed` or `failed`. Keep polling (5–10 s for video/audio, 3–5 s for images). A job that never leaves `processing` eventually times out server-side and is refunded; if the user is waiting, say what the timeout is and that the charge comes back. Do not start a second generation to "unstick" it — that is a second paid attempt.
 
 ## Symptom: the result is wrong, not broken
 

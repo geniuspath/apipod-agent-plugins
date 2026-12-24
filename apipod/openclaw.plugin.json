@@ -1,8 +1,8 @@
 {
   "id": "apipod",
   "name": "APIPod",
-  "description": "Generate and edit images and video with Nano Banana, Seedream, GPT Image, Seedance and Kling through one APIPod account.",
-  "version": "0.2.4",
+  "description": "Generate and edit images, video and audio with Nano Banana, Seedream, GPT Image, Seedance, Kling and Seed Audio 1.5 through one APIPod account.",
+  "version": "0.3.0",
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -22,6 +22,7 @@
     "skills/apipod-edit-image",
     "skills/apipod-generate-video",
     "skills/apipod-vertical-video",
+    "skills/apipod-generate-audio",
     "skills/apipod-estimate-cost",
     "skills/apipod-budget",
     "skills/apipod-troubleshoot",

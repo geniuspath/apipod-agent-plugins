@@ -11,6 +11,9 @@
             "client": {
               "mode": "dcr"
             },
+            "authorizationUrl": "https://api.apipod.ai/oauth/authorize",
+            "tokenUrl": "https://api.apipod.ai/oauth/token",
+            "registrationUrl": "https://api.apipod.ai/oauth/register",
             "baseScopes": ["profile", "email"]
           }
         }

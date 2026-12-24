@@ -1,6 +1,6 @@
 # APIPod for AI assistants
 
-Generate images and video inside Claude, Claude Code, ChatGPT, Codex, Cursor, Grok and OpenClaw through one APIPod account — no provider API keys.
+Generate images, video and audio inside Claude, Claude Code, ChatGPT, Codex, Cursor, Grok and OpenClaw through one APIPod account — no provider API keys.
 
 This repository is a **plugin marketplace**: it holds the manifests and skills that point an assistant at APIPod's remote MCP server. There is no runtime code here; every tool lives on the server.
 
@@ -70,13 +70,14 @@ OAuth 2.1 with PKCE; scopes `profile email`. Metadata: `https://api.apipod.ai/.w
 
 | Tool | Purpose |
 | --- | --- |
-| `list_models` | Image / video / speech models available on the account |
+| `list_models` | Image / video / audio models available on the account |
 | `get_model_params` | A model's request schema (enums, defaults) |
 | `estimate_cost` | Price a generation before running it; compares against balance |
 | `get_balance` | Remaining balance |
 | `generate_image` | Text-to-image and image editing → `job_id` |
 | `generate_video` | Text / image / reference → video → `job_id` |
-| `check_job` | Poll a job until `completed`; returns permanent URLs and final cost |
+| `generate_audio` | Text-to-audio, video scoring, 30-language dubbing, stem separation → `job_id` |
+| `check_job` | Poll a job until `completed`; returns URLs, audio tracks and final cost |
 
 Live catalog: `https://api.apipod.ai/mcp/catalog`. Prices: `https://www.apipod.ai/pricing.md`.
 
@@ -92,6 +93,7 @@ Two kinds: **focused** skills do one thing well; **workflow** skills carry the j
 | `apipod-edit-image` | focused | Change an existing image, keep the subject |
 | `apipod-generate-video` | focused | One clip: text / first frame / references |
 | `apipod-vertical-video` | focused | 9:16 clips for Reels, TikTok, Shorts |
+| `apipod-generate-audio` | focused | Text-to-audio, video scoring, 30-language dubbing, stem separation |
 | `apipod-estimate-cost` | focused | Price questions, budgets, model comparison — never generates |
 | `apipod-budget` | focused | Pick the cheapest option that meets the brief; never generates |
 | `apipod-troubleshoot` | focused | 401, sign-in loop, stuck job, rejected parameter |
@@ -101,11 +103,12 @@ Two kinds: **focused** skills do one thing well; **workflow** skills carry the j
 | `apipod-ad-variations` | workflow | One approved base → a variant matrix along a single axis |
 | `apipod-ugc-ad` | workflow | Product → persona shot → short clip, creator format |
 
-Deliberately absent: voiceover, music, sound effects, voice cloning, characters,
-avatars and long-video cutting. APIPod's MCP surface is seven tools — image,
-video, pricing and balance — and a skill that promises a tool the server does
-not expose is worse than no skill. Speech models appear in `list_models`, but
-`generate_speech` has not shipped yet.
+Deliberately absent: sync TTS/STT, pure music-only workflows, characters,
+avatars and long-video cutting. APIPod's MCP surface is eight tools — image,
+video, async audio (Seed Audio 1.5), pricing and balance — and a skill that
+promises a tool the server does not expose is worse than no skill. Sync TTS
+(`/v1/audio/speech`) and transcription (`/v1/audio/transcriptions`) remain on
+the REST API.
 
 The skills enforce one rule above all: **one request = one paid attempt**. Retries, comparisons and "fixes" that generate again need an explicit yes.
 
@@ -157,7 +160,7 @@ What the portal then needs from the server side, in order:
 2. **Domain verification.** Serve the token the portal shows as plain text at
    `https://api.apipod.ai/.well-known/openai-apps-challenge`.
 3. **Connect and scan.** Under *MCPs* → *Connect*, sign in with a reviewer
-   account; the portal runs the 7 tools and reports findings.
+   account; the portal runs the 8 tools and reports findings.
 4. **Demo recording.** `review.demo_recording_url` in `plugin.json` must be a
    reviewer-accessible walkthrough before submission.
 

@@ -30,7 +30,7 @@ Video is the expensive surface: a 5-shot sequence at 1080p can cost more than fi
 
 ## Delivery
 
-- Return the permanent URL per shot, in order, with its duration and `cost_usd`.
+- Return the download URL per shot, in order, with its duration and `cost_usd`.
 - **APIPod does not stitch clips.** Do not offer a finished single file. Say plainly that the shots are separate and the user (or an editor) assembles them — unless the user explicitly asks how to concatenate, in which case give the ffmpeg command.
 - Total the spend. If the result does not hang together, name the specific cut that breaks (colour, motion direction, speed of action) rather than calling it "not good".
 

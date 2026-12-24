@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "apipod",
-  "version": "0.2.4",
-  "description": "Generate images and video inside the conversation with Nano Banana, Seedream, FLUX, GPT Image, Seedance, Kling, Gemini Omni and more, through one APIPod account.",
+  "version": "0.3.0",
+  "description": "Generate images, video and audio inside the conversation with Nano Banana, Seedream, FLUX, GPT Image, Seedance, Kling, Gemini Omni, Seed Audio 1.5 and more, through one APIPod account.",
   "author": {
     "name": "GeniusPath",
     "email": "support@apipod.ai",
@@ -16,11 +16,15 @@
     "ai-video-generator",
     "image-generation",
     "video-generation",
+    "audio-generation",
     "text-to-image",
     "text-to-video",
     "image-to-video",
     "image-editing",
+    "video-dubbing",
+    "stem-separation",
     "seedance",
+    "seed-audio",
     "kling",
     "nano-banana",
     "seedream",
@@ -32,8 +36,8 @@
     "com.openai": {
       "interface": {
         "displayName": "APIPod",
-        "shortDescription": "AI image and video generation",
-        "longDescription": "Generate images and video without leaving the chat. APIPod connects ChatGPT and Codex to the leading image models (Nano Banana, Seedream, FLUX, GPT Image) and video models (Seedance, Kling, Gemini Omni, Wan, MiniMax) through one account. Ask in plain language, review the quote, and get permanent URLs back. Every generation is priced before it runs and refunded automatically if it fails.",
+        "shortDescription": "AI image, video & audio tools",
+        "longDescription": "Generate images, video and audio without leaving the chat. APIPod connects ChatGPT and Codex to leading image models (Nano Banana, Seedream, FLUX, GPT Image), video models (Seedance, Kling, Gemini Omni, Wan, MiniMax), and async audio models (Seed Audio 1.5 for text-to-audio, video scoring, 30-language dubbing and stem separation) through one account. Ask in plain language, review the quote, and get download URLs back. Every generation is priced before it runs and refunded automatically if it fails.",
         "developerName": "GeniusPath",
         "category": "Creativity",
         "capabilities": [
@@ -41,6 +45,7 @@
           "Edit images with reference photos",
           "Generate video from text or a first frame",
           "Animate a still image",
+          "Generate voiced audio scenes, score videos, dub in 30 languages, and separate audio stems",
           "Quote a generation before running it",
           "Check account balance"
         ],
@@ -112,7 +117,7 @@
         "demo_recording_url": "https://www.apipod.ai/agent"
       },
       "publication": {
-        "release_notes": "Initial release: image generation and editing, video generation, cost estimates and balance via the APIPod MCP server."
+        "release_notes": "Added generate_audio tool and apipod-generate-audio skill for Seed Audio 1.5 (text-to-audio, video-to-audio scoring, 30-language video dubbing, and multi-track stem separation)."
       }
     }
   }

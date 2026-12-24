@@ -1,11 +1,11 @@
 ---
 name: apipod
-description: "Route requests for AI image or video generation, cost questions, and APIPod account balance through the APIPod MCP server. Use when the user wants an image or a video made, asks what a generation will cost, or asks which models APIPod offers; prefer the focused apipod-generate-image, apipod-generate-video or apipod-estimate-cost skill when the request has one clear outcome."
+description: "Route requests for AI image, video or audio generation, cost questions, and APIPod account balance through the APIPod MCP server. Use when the user wants an image, video or audio made, dubbed or separated, asks what a generation will cost, or asks which models APIPod offers; prefer the focused apipod-generate-image, apipod-generate-video, apipod-generate-audio or apipod-estimate-cost skill when the request has one clear outcome."
 ---
 
 # APIPod
 
-APIPod gives this assistant image and video generation models (Nano Banana, Seedream, FLUX, GPT Image, Seedance, Kling, Gemini Omni, Wan, MiniMax …) through one account. Tools come from the APIPod MCP server; this skill tells you when to call them and how not to waste the user's money.
+APIPod gives this assistant image, video and async audio generation models (Nano Banana, Seedream, FLUX, GPT Image, Seedance, Kling, Gemini Omni, Wan, MiniMax, Seed Audio 1.5 …) through one account. Tools come from the APIPod MCP server; this skill tells you when to call them and how not to waste the user's money.
 
 **Not connected yet?** If no APIPod tools (`list_models`, `generate_image`, …) are available, the plugin is installed but the server is not connected. Stop and give the user the click path, then ask them to send the request again:
 
@@ -23,6 +23,7 @@ Read [shared rules](references/shared-rules.md) once per task before calling a t
 | --- | --- |
 | Generate or edit one image | `apipod-generate-image` |
 | Generate one video clip (text, first frame, references) | `apipod-generate-video` |
+| Generate audio, score a video, dub into another language, or separate audio stems | `apipod-generate-audio` |
 | Know what a generation costs, whether the balance covers it, or compare model prices | `apipod-estimate-cost` |
 | See which models exist | `list_models` directly; group by `category` when summarizing |
 | Check balance | `get_balance` directly |
@@ -32,7 +33,7 @@ Honor an explicit model name. If the user names a model that `list_models` does 
 
 ## The one rule that matters
 
-Generation tools spend the user's balance. A request for one image or one video authorizes **one** generation attempt. Complaints, "fix it", a failed job, a refund, or your own judgement that the result is poor do **not** authorize another attempt — ask first. See [shared rules](references/shared-rules.md#money) for the full policy.
+Generation tools spend the user's balance. A request for one image, one video or one audio job authorizes **one** generation attempt. Complaints, "fix it", a failed job, a refund, or your own judgement that the result is poor do **not** authorize another attempt — ask first. See [shared rules](references/shared-rules.md#money) for the full policy.
 
 ## Default workflow
 

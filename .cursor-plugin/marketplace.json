@@ -11,7 +11,7 @@
     {
       "name": "apipod",
       "source": "./apipod",
-      "description": "Generate and edit images and video with Nano Banana, Seedream, GPT Image, Seedance and Kling through one APIPod account."
+      "description": "Generate and edit images, video and audio with Nano Banana, Seedream, GPT Image, Seedance, Kling and Seed Audio 1.5 through one APIPod account."
     }
   ]
 }
