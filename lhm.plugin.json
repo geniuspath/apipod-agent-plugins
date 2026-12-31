@@ -1,0 +1,67 @@
+{
+  "identifier": "apipod-mcp",
+  "name": "APIPod Multimodal (Image, Video & Audio)",
+  "version": "0.3.0",
+  "author": "APIPod",
+  "authorUrl": "https://www.apipod.ai",
+  "homepage": "https://www.apipod.ai/agent",
+  "icon": "https://www.apipod.ai/logo-512.png",
+  "category": "developer",
+  "cloudEndpoint": "https://api.apipod.ai/mcp",
+  "description": "Generate images, 4K video, and multilingual audio inside Claude, Cursor, ChatGPT, and LobeChat via one OAuth 2.1 Remote MCP account ($0.20 free starter credit, no provider API keys).",
+  "tags": [
+    "image-generation",
+    "video-generation",
+    "audio",
+    "multimodal",
+    "seedance",
+    "kling",
+    "nano-banana"
+  ],
+  "tools": [
+    {
+      "name": "list_models",
+      "description": "List available image, video, and audio generation models on APIPod."
+    },
+    {
+      "name": "get_model_params",
+      "description": "Inspect accepted request fields, enums, and defaults for a model."
+    },
+    {
+      "name": "estimate_cost",
+      "description": "Quote exact generation price before running a job."
+    },
+    {
+      "name": "get_balance",
+      "description": "Check remaining APIPod account balance."
+    },
+    {
+      "name": "generate_image",
+      "description": "Generate or edit images (including 8K, native alpha PNG, and layered SVG)."
+    },
+    {
+      "name": "generate_video",
+      "description": "Generate async 1080p/4K videos from text, first/last frames, or multi-image references."
+    },
+    {
+      "name": "generate_audio",
+      "description": "Generate text-to-audio, video scoring, 30-language dubbing, or stem separation."
+    },
+    {
+      "name": "check_job",
+      "description": "Poll async image, video, or audio generation jobs until completion."
+    }
+  ],
+  "localizations": [
+    {
+      "locale": "zh-CN",
+      "name": "APIPod 全能多模态（生图、4K 视频与音频）",
+      "description": "通过 OAuth 2.1 免配 Key 一键调用 Seedance 2.6、Kling 4.5、Wan 3.0、Veo 3.1、Nano Banana 3 与 Seedream 5.5 生成图片、视频与多语种配音（首次授权赠 $0.20 体验金，纯按量永不过期）。"
+    },
+    {
+      "locale": "ja-JP",
+      "name": "APIPod マルチモーダル生成（画像・4K動画・音声）",
+      "description": "OAuth 2.1 認証で API キー設定不要。Seedance 2.6・Kling 4.5・Nano Banana 3・Seedream 5.5 などの画像・動画・音声モデルを1つの残高から完全従量課金で利用可能（初回接続で $0.20 無料クレジット進呈）。"
+    }
+  ]
+}
