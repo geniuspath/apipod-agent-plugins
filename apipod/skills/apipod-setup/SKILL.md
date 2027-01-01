@@ -7,8 +7,9 @@ description: "Guided first run for APIPod: confirm the server is connected, show
 
 Read [shared rules](../apipod/references/shared-rules.md) once before the first tool call.
 
-**Not connected yet?** If no APIPod tools (`list_models`, `generate_image`, …) are available, the plugin is installed but the server is not connected. Stop and give the click path, then ask the user to send the request again:
+**Not connected yet?** If no APIPod tools (`list_models`, `generate_image`, …) are available, the plugin or skill is installed but the remote MCP server (`https://api.apipod.ai/mcp`) is not connected (OAuth 2.1 PKCE — no API keys or environment variables required). Stop and give the connect path, then ask the user to send the request again:
 
+- OpenClaw: run `openclaw mcp set apipod '{"url":"https://api.apipod.ai/mcp","transport":"streamable-http","auth":"oauth"}'` and `openclaw mcp login apipod`.
 - Claude Code: run `/mcp`, select **apipod**, sign in with the browser.
 - Claude web / Desktop: **Customize → Connectors**, press **Connect** next to APIPod.
 - ChatGPT / Codex: open the APIPod plugin settings and connect.

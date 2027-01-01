@@ -116,6 +116,8 @@ The skills enforce one rule above all: **one request = one paid attempt**. Retri
 
 ```
 server.json                          Official MCP Registry entry (published on tag)
+lhm.plugin.json                      LobeHub Marketplace MCP manifest (`lhm plugin publish/update`)
+glama.json                           Glama MCP directory maintainer verification
 .claude-plugin/marketplace.json      Claude Code / Claude web marketplace manifest
 .agents/plugins/marketplace.json     Codex marketplace manifest
 .cursor-plugin/marketplace.json      Cursor + Grok Bot marketplace manifest
@@ -127,7 +129,7 @@ apipod/                              ← the plugin; also the OpenAI ZIP root
   .cursor-plugin/plugin.json         Cursor / Grok Bot plugin manifest
   openclaw.plugin.json               OpenClaw plugin manifest (server + skills)
   assets/logo.png                    Plugin icon
-  skills/                            7 skills (see above)
+  skills/                            15 skills (see above)
 openai/
   mcp.json                           ChatGPT surface: /mcp/chatgpt + OAuth DCR declaration; overlaid into the ZIP
   plugin.openai.json                 Legacy Codex-format copy of the listing (kept for the compatibility path)
@@ -169,11 +171,52 @@ rescanned automatically; only `plugin.json` and `skills/` changes need a new ZIP
 
 ## Versioning
 
-One version string across all eight manifests (including `server.json`);
+One version string across all nine manifests (including `server.json` and `lhm.plugin.json`);
 `node scripts/check-versions.mjs` fails on drift. Bump together before
 tagging. CI runs that check plus `claude plugin validate` for the Claude
 layout, the OpenAI portal checks, and `mcp-publisher validate` against the
 live registry schema.
+
+## Publish to LobeHub Marketplace
+
+`lhm.plugin.json` is the owner-declared manifest for [LobeHub Market](https://lobehub.com/mcp) (requires Node.js >= 22 and push access to `geniuspath/apipod-agent-plugins`).
+
+```bash
+# 1. Authenticate (browser OIDC + isolated GitHub publisher OAuth; one-time)
+npx -y @lobehub/market-cli login
+npx -y @lobehub/market-cli github connect
+
+# 2. First publish (creates listing `apipod-mcp` and enriches from GitHub)
+npx -y @lobehub/market-cli plugin publish https://github.com/geniuspath/apipod-agent-plugins --dir "$(pwd)"
+
+# Subsequent updates after editing lhm.plugin.json (or bumping version)
+npx -y @lobehub/market-cli plugin update --dir "$(pwd)"
+
+# 3. Verify ownership & live version
+npx -y @lobehub/market-cli plugin list --output json
+```
+
+## Publish to OpenClaw ClawHub
+
+`apipod/skills/apipod` is the self-contained entry skill (`SKILL.md` + `references/shared-rules.md`) for [ClawHub](https://clawhub.ai) and `VoltAgent/awesome-openclaw-skills`.
+
+```bash
+# 1. Dry-run preflight (no login required)
+npx -y clawhub skill publish ./apipod/skills/apipod \
+  --slug apipod --name "APIPod" --version 0.3.0 --dry-run --json
+
+# 2. Authenticate and publish
+npx -y clawhub login
+npx -y clawhub skill publish ./apipod/skills/apipod \
+  --slug apipod --name "APIPod" --version 0.3.0 \
+  --tags latest --changelog "Initial ClawHub release for APIPod Remote MCP"
+
+# 3. Verify published skill & security scan status
+npx -y clawhub inspect apipod
+npx -y clawhub skill publication apipod
+```
+
+After ClawHub security checks pass cleanly, the skill can be submitted to `VoltAgent/awesome-openclaw-skills` via PR linking `https://clawhub.ai/<owner>/apipod`.
 
 ## Publish to the official MCP Registry
 
