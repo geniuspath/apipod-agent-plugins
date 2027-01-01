@@ -6,9 +6,9 @@
   "authorUrl": "https://www.apipod.ai",
   "homepage": "https://www.apipod.ai/agent",
   "icon": "https://www.apipod.ai/logo-512.png",
-  "category": "developer",
+  "category": "media-generate",
   "cloudEndpoint": "https://api.apipod.ai/mcp",
-  "description": "Generate images, 4K video, and multilingual audio inside Claude, Cursor, ChatGPT, and LobeChat via one OAuth 2.1 Remote MCP account ($0.20 free starter credit, no provider API keys).",
+  "description": "Generate images, 4K video, and multilingual audio inside LobeChat, Claude, Cursor, and ChatGPT via one OAuth 2.1 Remote MCP account ($0.20 free starter credit, no provider API keys).",
   "tags": [
     "image-generation",
     "video-generation",
@@ -16,40 +16,224 @@
     "multimodal",
     "seedance",
     "kling",
-    "nano-banana"
+    "nano-banana",
+    "seedream",
+    "seed-audio"
   ],
   "tools": [
     {
       "name": "list_models",
-      "description": "List available image, video, and audio generation models on APIPod."
+      "description": "List available image, video, and audio generation models on APIPod.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["image", "video", "audio"],
+            "description": "Filter by category: image, video, or audio. Omit for all generation models."
+          }
+        }
+      }
     },
     {
       "name": "get_model_params",
-      "description": "Inspect accepted request fields, enums, and defaults for a model."
+      "description": "Inspect accepted request fields, enums, and defaults for a model.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model ID from list_models."
+          }
+        },
+        "required": ["model"]
+      }
     },
     {
       "name": "estimate_cost",
-      "description": "Quote exact generation price before running a job."
+      "description": "Quote exact generation price before running a job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Model ID from list_models."
+          },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "Pricing dimensions as string key/value pairs, e.g. {\"duration\":\"5\",\"resolution\":\"1080p\"}."
+          },
+          "has_video_input": {
+            "type": "boolean",
+            "description": "Set true when supplying a reference video."
+          },
+          "source_video_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Public HTTPS URLs of source videos for duration probing."
+          },
+          "source_audio_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Public HTTPS URLs of source audio files for duration probing."
+          },
+          "reference_video_seconds": {
+            "type": "number",
+            "description": "Total duration in seconds of reference or source input videos."
+          },
+          "source_audio_seconds": {
+            "type": "number",
+            "description": "Total duration in seconds of source input audio."
+          }
+        },
+        "required": ["model"]
+      }
     },
     {
       "name": "get_balance",
-      "description": "Check remaining APIPod account balance."
+      "description": "Check remaining APIPod account balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
     },
     {
       "name": "generate_image",
-      "description": "Generate or edit images (including 8K, native alpha PNG, and layered SVG)."
+      "description": "Generate or edit images (including 8K, native alpha PNG, and layered SVG).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Image model ID from list_models."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Prompt describing the image to generate or edit."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional reference or edit source images (public HTTPS URLs or inline base64 data URIs)."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "Aspect ratio, e.g. 1:1, 16:9, 9:16, 3:4, 4:3."
+          },
+          "n": {
+            "type": "integer",
+            "description": "Number of images to generate (default 1)."
+          },
+          "extras": {
+            "type": "object",
+            "description": "Model-specific parameters from get_model_params."
+          }
+        },
+        "required": ["model", "prompt"]
+      }
     },
     {
       "name": "generate_video",
-      "description": "Generate async 1080p/4K videos from text, first/last frames, or multi-image references."
+      "description": "Generate async 1080p/4K videos from text, first/last frames, or multi-image references.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Video model ID from list_models."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Scene description (optional for pure image-to-video models)."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional first frame, first+last frame, or reference image URLs."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Clip duration in seconds (allowed values from get_model_params)."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "Aspect ratio, e.g. 16:9, 9:16, 1:1."
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Output resolution, e.g. 480p, 720p, 1080p, 4K."
+          },
+          "extras": {
+            "type": "object",
+            "description": "Model-specific parameters from get_model_params."
+          }
+        },
+        "required": ["model"]
+      }
     },
     {
       "name": "generate_audio",
-      "description": "Generate text-to-audio, video scoring, 30-language dubbing, or stem separation."
+      "description": "Generate text-to-audio, video scoring, 30-language dubbing, or stem separation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Audio model ID from list_models (e.g. seed-audio-1.5-t2a, seed-audio-1.5-v2a, seed-audio-1.5-dubbing, seed-audio-1.5-separation)."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Script/sound design prompt or stem separation instruction."
+          },
+          "video_url": {
+            "type": "string",
+            "description": "Public HTTP(S) MP4 video URL (required for v2a and dubbing)."
+          },
+          "audio_url": {
+            "type": "string",
+            "description": "Public HTTP(S) MP3/WAV audio URL (required for stem separation)."
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional 1-6 public HTTP(S) voice reference audio URLs."
+          },
+          "image_urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional public HTTP(S) scene reference image URL."
+          },
+          "target_language": {
+            "type": "string",
+            "description": "Target dubbing language code (30 supported languages)."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": ["mp3", "wav"],
+            "description": "Output audio format: mp3 (default) or wav."
+          },
+          "extras": {
+            "type": "object",
+            "description": "Additional model-specific parameters from get_model_params."
+          }
+        },
+        "required": ["model"]
+      }
     },
     {
       "name": "check_job",
-      "description": "Poll async image, video, or audio generation jobs until completion."
+      "description": "Poll async image, video, or audio generation jobs until completion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "description": "Job ID returned by generate_image, generate_video, or generate_audio."
+          }
+        },
+        "required": ["job_id"]
+      }
     }
   ],
   "localizations": [

@@ -7,11 +7,13 @@ description: "Route requests for AI image, video or audio generation, cost quest
 
 APIPod gives this assistant image, video and async audio generation models (Nano Banana, Seedream, FLUX, GPT Image, Seedance, Kling, Gemini Omni, Wan, MiniMax, Seed Audio 1.5 …) through one account. Tools come from the APIPod MCP server; this skill tells you when to call them and how not to waste the user's money.
 
-**Not connected yet?** If no APIPod tools (`list_models`, `generate_image`, …) are available, the plugin is installed but the server is not connected. Stop and give the user the click path, then ask them to send the request again:
+**Not connected yet?** If no APIPod tools (`list_models`, `generate_image`, …) are available, the plugin or skill is installed but the remote MCP server (`https://api.apipod.ai/mcp`) is not connected. Authentication uses OAuth 2.1 PKCE (no provider API keys or environment variables are required; generations bill against the user's prepaid APIPod account balance). Stop and give the user the connect path, then ask them to send the request again:
 
+- OpenClaw: run `openclaw mcp set apipod '{"url":"https://api.apipod.ai/mcp","transport":"streamable-http","auth":"oauth"}'` and `openclaw mcp login apipod`.
 - Claude Code: run `/mcp`, select **apipod**, sign in with the browser.
 - Claude web / Desktop: open **Customize → Connectors**, press **Connect** next to APIPod, sign in.
 - ChatGPT / Codex: open the APIPod plugin settings and connect.
+- Other MCP clients: add Streamable HTTP endpoint `https://api.apipod.ai/mcp` with OAuth sign-in.
 
 Do not substitute other tools or describe a result that was not generated.
 

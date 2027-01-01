@@ -16,6 +16,7 @@ const FILES = [
   // Published to the official MCP Registry; it rejects a duplicate name+version,
   // so a stale version here breaks publishing rather than just mislabelling.
   "server.json",
+  "lhm.plugin.json",
 ];
 
 const seen = new Map();
