@@ -1,5 +1,7 @@
 # APIPod for AI assistants
 
+[![skills.sh](https://skills.sh/b/geniuspath/apipod-agent-plugins)](https://www.skills.sh/geniuspath/apipod-agent-plugins)
+
 Generate images, video and audio inside Claude, Claude Code, ChatGPT, Codex, Cursor, Grok and OpenClaw through one APIPod account — no provider API keys.
 
 This repository is a **plugin marketplace**: it holds the manifests and skills that point an assistant at APIPod's remote MCP server. There is no runtime code here; every tool lives on the server.
@@ -57,6 +59,14 @@ At `grok.com` → Settings → Connectors → **New connector → Custom**, past
 openclaw mcp set apipod '{"url":"https://api.apipod.ai/mcp","transport":"streamable-http","auth":"oauth"}'
 openclaw mcp login apipod
 ```
+
+### Agent Skills CLI (`skills.sh`)
+
+```bash
+npx skills add geniuspath/apipod-agent-plugins
+```
+
+Installs all 15 multimodal workflow and focused skills (or pick individual skills with `--skill <name>`) for Claude Code, Cursor, Codex, Windsurf, Cline, Gemini, Antigravity and OpenClaw.
 
 ### Any MCP client
 

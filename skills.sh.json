@@ -1,0 +1,45 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Onboarding, Routing & Cost Guard",
+      "description": "Connect APIPod Remote MCP, quote generation prices against account balance, pick budget-optimal models, and troubleshoot.",
+      "skills": [
+        "apipod",
+        "apipod-setup",
+        "apipod-estimate-cost",
+        "apipod-budget",
+        "apipod-troubleshoot"
+      ]
+    },
+    {
+      "title": "Video & Cinema Production",
+      "description": "Generate single clips, vertical 9:16 Reels/TikTok/Shorts, pre-priced storyboards, multi-shot short films, and creator UGC ads.",
+      "skills": [
+        "apipod-generate-video",
+        "apipod-vertical-video",
+        "apipod-plan-video",
+        "apipod-short-film",
+        "apipod-ugc-ad"
+      ]
+    },
+    {
+      "title": "Image & Commercial Creative",
+      "description": "Generate or edit images, build consistent multi-angle product shoots, and produce single-axis ad creative variations.",
+      "skills": [
+        "apipod-generate-image",
+        "apipod-edit-image",
+        "apipod-product-shoot",
+        "apipod-ad-variations"
+      ]
+    },
+    {
+      "title": "Audio, Dubbing & Stems",
+      "description": "Generate soundtracks and voice-cloned audio scenes, dub video across 30 languages, and separate multi-track audio stems.",
+      "skills": [
+        "apipod-generate-audio"
+      ]
+    }
+  ]
+}
