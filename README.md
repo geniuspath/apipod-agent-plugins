@@ -212,8 +212,8 @@ npx -y clawhub skill publish ./apipod/skills/apipod \
   --tags latest --changelog "Initial ClawHub release for APIPod Remote MCP"
 
 # 3. Verify published skill & security scan status
-npx -y clawhub inspect apipod
-npx -y clawhub skill publication apipod
+npx -y clawhub inspect apipod --version 0.3.0
+npx -y clawhub skill publication apipod --version 0.3.0
 ```
 
 After ClawHub security checks pass cleanly, the skill can be submitted to `VoltAgent/awesome-openclaw-skills` via PR linking `https://clawhub.ai/<owner>/apipod`.
